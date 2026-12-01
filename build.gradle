@@ -213,14 +213,6 @@ task testsJar(type: Jar, dependsOn: test) {
     from file('build/reports/tests')
 }
 
-artifacts {
-    archives sourcesJar
-    archives javadocJar
-    archives testsJar
-    archives bootJar
-    //tests testsJar
-}
-
 def githubRepoUrl = 'https://github.com/claeis/oereb-web-service'
 
 def pomConfig = {
@@ -247,6 +239,7 @@ publishing {
     publications {
         mavenJava(MavenPublication) {
             from components.java // Veröffentlicht JAR + generierte POM-Datei
+            artifact bootJar
         }
     }
     repositories {
